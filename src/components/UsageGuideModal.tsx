@@ -7,6 +7,7 @@ import {
   History,
   Home,
   ListChecks,
+  Utensils,
   X,
 } from 'lucide-react';
 import type { ActiveTab } from '../types';
@@ -82,8 +83,34 @@ const GUIDE_STEPS: GuideStep[] = [
     ],
   },
   {
-    id: 'exercises',
+    id: 'nutrition',
     number: '03',
+    title: 'Beslenme & Yemek Tarama',
+    subtitle: 'Fotoğraf çek veya yemeği yaz; kcal ve makro değerlerini anında hesapla.',
+    tab: 'nutrition',
+    actionLabel: 'Beslenmeye Git',
+    icon: Utensils,
+    tips: [
+      {
+        heading: 'Kamera veya galeriyle tara',
+        detail:
+          'Beslenme sekmesinde Kamera ile Tara veya Galeriden Seç düğmesiyle yemeğini yükleyip Analiz Et diyerek tahmini kalori, protein, karbonhidrat, yağ ve lif değerlerini görebilirsin.',
+      },
+      {
+        heading: 'Yazarak hesapla veya manuel ekle',
+        detail:
+          'Fotoğraf yoksa yediğin öğünü kısaca yazıp hesaplatabilir, internet bağlantın olmadığında Manuel Ekle seçeneğiyle değerleri kendin girebilirsin.',
+      },
+      {
+        heading: 'Öğün kategorilerine ayır',
+        detail:
+          'Her öğünü Kahvaltı, Öğle, Akşam veya Ara Öğün altına kaydedip günlük kalori ve makro hedef halkasındaki kalan miktarı takip edebilirsin.',
+      },
+    ],
+  },
+  {
+    id: 'exercises',
+    number: '04',
     title: 'Hareket Listesi',
     subtitle: 'Hazır hareketleri incele veya kendi özel hareketini ekle.',
     tab: 'exercises',
@@ -109,7 +136,7 @@ const GUIDE_STEPS: GuideStep[] = [
   },
   {
     id: 'history',
-    number: '04',
+    number: '05',
     title: 'Geçmiş, Yedek & Çevrimdışı',
     subtitle: 'Tüm kayıtlarını tarih bazlı incele ve dışa aktar.',
     tab: 'history',
@@ -196,7 +223,7 @@ export function UsageGuideModal({
                 ·
               </span>
               <span className="font-mono text-[#B2A898] tabular-nums">
-                {current.number} / 04
+                {current.number} / 05
               </span>
             </p>
             <h2
@@ -219,7 +246,7 @@ export function UsageGuideModal({
 
         {/* Step selector tabs */}
         <div
-          className="grid grid-cols-4 border-b border-white/[0.07] bg-[#0F0D0B]/70"
+          className="grid grid-cols-5 border-b border-white/[0.07] bg-[#0F0D0B]/70"
           role="tablist"
           aria-label="Rehber bölümleri"
         >

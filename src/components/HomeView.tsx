@@ -32,6 +32,7 @@ interface HomeViewProps {
   onStartWorkout: (category?: Category) => void;
   onGoToHistory: () => void;
   onGoToExercises: () => void;
+  onGoToNutrition: () => void;
   onOpenGuide: () => void;
 }
 
@@ -61,6 +62,7 @@ export function HomeView({
   onStartWorkout,
   onGoToHistory,
   onGoToExercises,
+  onGoToNutrition,
   onOpenGuide,
 }: HomeViewProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -513,7 +515,18 @@ export function HomeView({
               ))}
             </div>
 
-            <div className="mt-5 flex items-center gap-5 border-t border-white/[0.08] pt-4 text-xs font-semibold">
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/[0.08] pt-4 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={onGoToNutrition}
+                className="flex items-center gap-1.5 text-[#8FB39E] transition-colors hover:text-[#B4D1BF] cursor-pointer"
+              >
+                <span>Yemek Tara (kcal)</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+              <span aria-hidden="true" className="text-white/20">
+                ·
+              </span>
               <button
                 type="button"
                 onClick={onGoToExercises}

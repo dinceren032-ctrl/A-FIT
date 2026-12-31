@@ -7,12 +7,17 @@ import {
   Pause,
   Play,
   Timer,
+  Utensils,
   Check,
 } from 'lucide-react';
 import {
   type ActiveTab,
+  type AnalyzedMealResult,
   type Category,
   type Exercise,
+  type MealCategory,
+  type MealEntry,
+  type NutritionGoals,
   type TimerPreferences,
   type UserProfile,
   type WorkoutEntry,
@@ -22,16 +27,21 @@ import {
   formatTimerClock,
   getLocalDateKey,
   loadCustomExercises,
+  loadMealEntries,
+  loadNutritionGoals,
   loadTimerPrefs,
   loadUserProfile,
   loadWorkoutEntries,
   saveCustomExercises,
+  saveMealEntries,
+  saveNutritionGoals,
   saveTimerPrefs,
   saveUserProfile,
   saveWorkoutEntries,
 } from './utils/storage';
 import { playTimerFinishedChime, primeAudio } from './utils/sound';
 import { HomeView } from './components/HomeView';
+import { NutritionView } from './components/NutritionView';
 import { RestTimerBanner } from './components/RestTimerBanner';
 import { WorkoutLogger } from './components/WorkoutLogger';
 import { TodaySessionPanel } from './components/TodaySessionPanel';
@@ -67,6 +77,12 @@ export default function App() {
   );
   const [userProfile, setUserProfile] = useState<UserProfile>(() =>
     loadUserProfile()
+  );
+  const [mealEntries, setMealEntries] = useState<MealEntry[]>(() =>
+    loadMealEntries()
+  );
+  const [nutritionGoals, setNutritionGoals] = useState<NutritionGoals>(() =>
+    loadNutritionGoals()
   );
 
   // Exercise selection state
@@ -128,6 +144,51 @@ export default function App() {
     saveUserProfile(userProfile);
   }, [userProfile]);
 
+  useEffect(() => {
+    saveMealEntries(mealEntries);
+  }, [mealEntries]);
+
+  useEffect(() => {
+    saveNutritionGoals(nutritionGoals);
+  }, [nutritionGoals]);
+
+  const handleAddMeal = useCallback(
+    (
+      result: AnalyzedMealResult,
+      category: MealCategory,
+      thumbnailDataUrl?: string | null
+    ) => {
+      const now = new Date();
+      const created: MealEntry = {
+        ...result,
+        id: createId('meal'),
+        category,
+        thumbnailDataUrl: thumbnailDataUrl ?? null,
+        createdAt: now.toISOString(),
+        dateKey: getLocalDateKey(now),
+      };
+      setMealEntries((prev) => [created, ...prev]);
+      showToast(`${result.mealName} (${Math.round(result.calories)} kcal) kaydedildi`);
+    },
+    [showToast]
+  );
+
+  const handleDeleteMeal = useCallback(
+    (id: string) => {
+      setMealEntries((prev) => prev.filter((m) => m.id !== id));
+      showToast('Öğün silindi');
+    },
+    [showToast]
+  );
+
+  const handleUpdateNutritionGoals = useCallback(
+    (next: NutritionGoals) => {
+      setNutritionGoals(next);
+      showToast('Beslenme hedefleri güncellendi');
+    },
+    [showToast]
+  );
+
   const handleUpdateProfile = useCallback(
     (next: UserProfile, toastMessage?: string) => {
       setUserProfile(next);
@@ -165,6 +226,10 @@ export default function App() {
   const todayEntries = useMemo(
     () => entries.filter((e) => e.dateKey === todayKey),
     [entries, todayKey]
+  );
+  const todayMeals = useMemo(
+    () => mealEntries.filter((m) => m.dateKey === todayKey),
+    [mealEntries, todayKey]
   );
 
   // Timer ticking loop
@@ -404,6 +469,7 @@ export default function App() {
   const navItems: { id: ActiveTab; label: string; icon: typeof Dumbbell }[] = [
     { id: 'home', label: 'Anasayfa', icon: Home },
     { id: 'workout', label: 'Antrenman', icon: Dumbbell },
+    { id: 'nutrition', label: 'Beslenme', icon: Utensils },
     { id: 'exercises', label: 'Hareketler', icon: ListChecks },
     { id: 'history', label: 'Geçmişim', icon: History },
   ];
@@ -503,6 +569,7 @@ export default function App() {
             onStartWorkout={handleStartWorkoutFromHome}
             onGoToHistory={() => setActiveTab('history')}
             onGoToExercises={() => setActiveTab('exercises')}
+            onGoToNutrition={() => setActiveTab('nutrition')}
             onOpenGuide={() => setGuideModalOpen(true)}
           />
         )}
@@ -547,6 +614,16 @@ export default function App() {
               </div>
             </div>
           </div>
+        )}
+
+        {activeTab === 'nutrition' && (
+          <NutritionView
+            todayMeals={todayMeals}
+            goals={nutritionGoals}
+            onAddMeal={handleAddMeal}
+            onDeleteMeal={handleDeleteMeal}
+            onUpdateGoals={handleUpdateNutritionGoals}
+          />
         )}
 
         {activeTab === 'exercises' && (
@@ -599,7 +676,7 @@ export default function App() {
         aria-label="Mobil sekme çubuğu"
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/[0.08] bg-[#0B0A09]/94 backdrop-blur-md pb-safe md:hidden"
       >
-        <div className="grid h-[60px] grid-cols-4 items-center">
+        <div className="grid h-[60px] grid-cols-5 items-center">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
