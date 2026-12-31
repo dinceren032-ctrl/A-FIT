@@ -6,27 +6,37 @@
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #0A0A0B;
-  --color-surface: #121215;
-  --color-surface-elevated: #1A1A1F;
-  --color-volt: #B4F430;
-  --color-volt-hover: #C8FA55;
-  --color-volt-muted: rgba(180, 244, 48, 0.12);
+  --color-obsidian: #0B0A09;
+  --color-surface: #141210;
+  --color-surface-elevated: #1C1916;
+  --color-champagne: #E6D5B8;
+  --color-brass: #C8AE7E;
+  --color-brass-hover: #D8C299;
+  --color-racing: #233B30;
+  --color-sage: #7FA38F;
+  --color-ivory: #F3EFE6;
+  --color-volt: #C8AE7E;
+  --color-volt-hover: #D8C299;
+  --color-volt-muted: rgba(200, 174, 126, 0.14);
 }
 
 @layer base {
   html {
-    background-color: #0A0A0B;
-    color: #F4F4F5;
+    background-color: #0B0A09;
+    color: #F3EFE6;
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background-color: #0A0A0B;
-    color: #F4F4F5;
+    background-color: #0B0A09;
+    background-image:
+      radial-gradient(ellipse 75% 420px at 22% -120px, rgba(200, 174, 126, 0.11), transparent 70%),
+      radial-gradient(ellipse 70% 380px at 88% -80px, rgba(35, 59, 48, 0.28), transparent 68%);
+    background-repeat: no-repeat;
+    color: #F3EFE6;
     min-height: 100svh;
-    letter-spacing: 0.005em;
+    letter-spacing: 0.008em;
   }
 
   button,
@@ -35,7 +45,7 @@
   select,
   textarea {
     &:focus-visible {
-      outline: 2px solid #B4F430;
+      outline: 2px solid #C8AE7E;
       outline-offset: 2px;
     }
   }

@@ -37,30 +37,30 @@ export function ConfirmModal({
       onClick={onCancel}
     >
       <div
-        className="w-full max-w-sm rounded-2xl border border-white/[0.10] bg-[#121215] p-6"
+        className="w-full max-w-sm rounded-2xl border border-white/[0.10] bg-[#141210] p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <h2
           id="confirm-modal-title"
-          className="font-display text-2xl font-bold tracking-wide text-[#F4F4F5]"
+          className="font-display text-2xl font-bold tracking-wide text-[#F3EFE6]"
         >
           {title}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
+        <p className="mt-2 text-sm leading-relaxed text-[#B2A898]">
           {description}
         </p>
         <div className="mt-6 flex items-center gap-2">
           <button
             type="button"
             onClick={onCancel}
-            className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-white/[0.06] text-sm font-semibold text-[#D4D4D8] hover:bg-white/[0.10] cursor-pointer"
+            className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-white/[0.06] text-sm font-semibold text-[#D6CFC2] hover:bg-white/[0.10] cursor-pointer"
           >
             Vazgeç
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-[#F87171] text-sm font-bold text-[#0A0A0B] hover:bg-[#FCA5A5] cursor-pointer"
+            className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-[#F87171] text-sm font-bold text-[#0B0A09] hover:bg-[#FCA5A5] cursor-pointer"
           >
             {confirmLabel}
           </button>

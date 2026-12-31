@@ -69,7 +69,7 @@ export function AddExerciseModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-t-3xl border border-white/[0.10] bg-[#121215] p-6 pb-8 sm:rounded-2xl sm:pb-6"
+        className="w-full max-w-md rounded-t-3xl border border-white/[0.10] bg-[#141210] p-6 pb-8 sm:rounded-2xl sm:pb-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/20 sm:hidden" />
@@ -77,7 +77,7 @@ export function AddExerciseModal({
         <div className="flex items-center justify-between gap-3">
           <h2
             id="add-exercise-title"
-            className="font-display text-2xl font-bold tracking-wide text-[#F4F4F5]"
+            className="font-display text-2xl font-bold tracking-wide text-[#F3EFE6]"
           >
             Yeni Hareket Ekle
           </h2>
@@ -85,7 +85,7 @@ export function AddExerciseModal({
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#A1A1AA] hover:bg-white/[0.06] hover:text-[#F4F4F5] cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#B2A898] hover:bg-white/[0.06] hover:text-[#F3EFE6] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -93,7 +93,7 @@ export function AddExerciseModal({
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <span className="mb-2 block text-xs font-medium text-[#A1A1AA]">
+            <span className="mb-2 block text-xs font-medium text-[#B2A898]">
               Kategori
             </span>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
@@ -109,8 +109,8 @@ export function AddExerciseModal({
                     }}
                     className={`min-h-[42px] rounded-xl px-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       active
-                        ? 'bg-[#B4F430] text-[#0A0A0B]'
-                        : 'bg-[#1A1A1F] text-[#A1A1AA] hover:text-[#F4F4F5]'
+                        ? 'bg-[#C8AE7E] text-[#0B0A09]'
+                        : 'bg-[#1C1916] text-[#B2A898] hover:text-[#F3EFE6]'
                     }`}
                   >
                     {cat}
@@ -123,7 +123,7 @@ export function AddExerciseModal({
           <div>
             <label
               htmlFor="custom-exercise-name"
-              className="mb-2 block text-xs font-medium text-[#A1A1AA]"
+              className="mb-2 block text-xs font-medium text-[#B2A898]"
             >
               Hareket Adı
             </label>
@@ -138,7 +138,7 @@ export function AddExerciseModal({
                 setError('');
               }}
               placeholder="Örn: Bulgarian Split Squat"
-              className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#1A1A1F] px-4 text-sm font-medium text-[#F4F4F5] placeholder:text-[#71717A] focus:border-[#B4F430] focus:outline-none"
+              className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#1C1916] px-4 text-sm font-medium text-[#F3EFE6] placeholder:text-[#857C6E] focus:border-[#C8AE7E] focus:outline-none"
             />
           </div>
 
@@ -152,13 +152,13 @@ export function AddExerciseModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex min-h-[46px] flex-1 items-center justify-center rounded-xl bg-white/[0.06] text-sm font-semibold text-[#D4D4D8] hover:bg-white/[0.10] cursor-pointer"
+              className="flex min-h-[46px] flex-1 items-center justify-center rounded-xl bg-white/[0.06] text-sm font-semibold text-[#D6CFC2] hover:bg-white/[0.10] cursor-pointer"
             >
               Vazgeç
             </button>
             <button
               type="submit"
-              className="flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#B4F430] text-sm font-bold text-[#0A0A0B] hover:bg-[#C8FA55] cursor-pointer"
+              className="flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#C8AE7E] text-sm font-bold text-[#0B0A09] hover:bg-[#D8C299] cursor-pointer"
             >
               <Plus className="h-4 w-4 stroke-[2.5]" />
               <span>Hareketi Ekle</span>

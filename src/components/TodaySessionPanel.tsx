@@ -41,15 +41,15 @@ export function TodaySessionPanel({
   };
 
   return (
-    <aside className="rounded-2xl border border-white/[0.08] bg-[#121215] p-5 sm:p-6">
+    <aside className="rounded-2xl border border-white/[0.08] bg-[#141210] p-5 sm:p-6">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-2xl font-bold tracking-wide text-[#F4F4F5]">
+        <h2 className="font-display text-2xl font-bold tracking-wide text-[#F3EFE6]">
           Bugünkü Antrenman
         </h2>
         <button
           type="button"
           onClick={onGoToHistory}
-          className="flex items-center gap-1 text-xs font-semibold text-[#B4F430] transition-colors hover:text-[#C8FA55] whitespace-nowrap shrink-0 cursor-pointer"
+          className="flex items-center gap-1 text-xs font-semibold text-[#C8AE7E] transition-colors hover:text-[#D8C299] whitespace-nowrap shrink-0 cursor-pointer"
         >
           <span>Geçmişim</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -59,20 +59,20 @@ export function TodaySessionPanel({
       {/* Compact numeric summary strip */}
       <div className="mt-4 grid grid-cols-3 gap-2 border-y border-white/[0.06] py-3.5">
         <div>
-          <p className="text-[11px] font-medium text-[#A1A1AA]">Toplam Set</p>
-          <p className="mt-0.5 font-mono text-xl font-bold text-[#F4F4F5] tabular-nums">
+          <p className="text-[11px] font-medium text-[#B2A898]">Toplam Set</p>
+          <p className="mt-0.5 font-mono text-xl font-bold text-[#F3EFE6] tabular-nums">
             {totalSets}
           </p>
         </div>
         <div>
-          <p className="text-[11px] font-medium text-[#A1A1AA]">Tekrar</p>
-          <p className="mt-0.5 font-mono text-xl font-bold text-[#F4F4F5] tabular-nums">
+          <p className="text-[11px] font-medium text-[#B2A898]">Tekrar</p>
+          <p className="mt-0.5 font-mono text-xl font-bold text-[#F3EFE6] tabular-nums">
             {totalReps}
           </p>
         </div>
         <div>
-          <p className="text-[11px] font-medium text-[#A1A1AA]">Hacim</p>
-          <p className="mt-0.5 font-mono text-xl font-bold text-[#B4F430] tabular-nums">
+          <p className="text-[11px] font-medium text-[#B2A898]">Hacim</p>
+          <p className="mt-0.5 font-mono text-xl font-bold text-[#C8AE7E] tabular-nums">
             {totalVolume >= 1000
               ? `${formatNumber(totalVolume / 1000, 1)} t`
               : `${formatNumber(totalVolume, 0)} kg`}
@@ -83,13 +83,13 @@ export function TodaySessionPanel({
       {/* Entries list or empty state */}
       {todayEntries.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-10 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.04] text-[#71717A]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.04] text-[#857C6E]">
             <Dumbbell className="h-6 w-6" />
           </div>
-          <p className="mt-3 text-sm font-semibold text-[#D4D4D8]">
+          <p className="mt-3 text-sm font-semibold text-[#D6CFC2]">
             Bugün henüz kayıt yok
           </p>
-          <p className="mt-1 max-w-[240px] text-xs text-[#A1A1AA]">
+          <p className="mt-1 max-w-[240px] text-xs text-[#B2A898]">
             Soldan bir hareket seçip set, tekrar ve ağırlık girerek antrenmanını başlat.
           </p>
         </div>
@@ -102,41 +102,41 @@ export function TodaySessionPanel({
             if (isEditing) {
               return (
                 <li key={entry.id} className="py-3.5">
-                  <p className="text-sm font-semibold text-[#F4F4F5] mb-2.5">
+                  <p className="text-sm font-semibold text-[#F3EFE6] mb-2.5">
                     {entry.exerciseName}
                   </p>
                   <div className="grid grid-cols-3 gap-2">
                     <label className="block">
-                      <span className="text-[10px] text-[#A1A1AA]">Set</span>
+                      <span className="text-[10px] text-[#B2A898]">Set</span>
                       <input
                         type="number"
                         min={1}
                         max={50}
                         value={editSets}
                         onChange={(e) => setEditSets(parseInt(e.target.value, 10) || 1)}
-                        className="mt-1 h-10 w-full rounded-lg border border-white/[0.12] bg-[#1A1A1F] px-2 text-center font-mono text-sm text-[#F4F4F5] tabular-nums"
+                        className="mt-1 h-10 w-full rounded-lg border border-white/[0.12] bg-[#1C1916] px-2 text-center font-mono text-sm text-[#F3EFE6] tabular-nums"
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10px] text-[#A1A1AA]">Tekrar</span>
+                      <span className="text-[10px] text-[#B2A898]">Tekrar</span>
                       <input
                         type="number"
                         min={1}
                         max={200}
                         value={editReps}
                         onChange={(e) => setEditReps(parseInt(e.target.value, 10) || 1)}
-                        className="mt-1 h-10 w-full rounded-lg border border-white/[0.12] bg-[#1A1A1F] px-2 text-center font-mono text-sm text-[#F4F4F5] tabular-nums"
+                        className="mt-1 h-10 w-full rounded-lg border border-white/[0.12] bg-[#1C1916] px-2 text-center font-mono text-sm text-[#F3EFE6] tabular-nums"
                       />
                     </label>
                     <label className="block">
-                      <span className="text-[10px] text-[#A1A1AA]">kg</span>
+                      <span className="text-[10px] text-[#B2A898]">kg</span>
                       <input
                         type="number"
                         step="0.5"
                         min={0}
                         value={editWeight}
                         onChange={(e) => setEditWeight(e.target.value)}
-                        className="mt-1 h-10 w-full rounded-lg border border-white/[0.12] bg-[#1A1A1F] px-2 text-center font-mono text-sm text-[#F4F4F5] tabular-nums"
+                        className="mt-1 h-10 w-full rounded-lg border border-white/[0.12] bg-[#1C1916] px-2 text-center font-mono text-sm text-[#F3EFE6] tabular-nums"
                       />
                     </label>
                   </div>
@@ -144,7 +144,7 @@ export function TodaySessionPanel({
                     <button
                       type="button"
                       onClick={() => setEditingId(null)}
-                      className="flex min-h-[36px] items-center gap-1 rounded-lg bg-white/[0.06] px-3 text-xs font-medium text-[#D4D4D8] hover:bg-white/[0.10] cursor-pointer"
+                      className="flex min-h-[36px] items-center gap-1 rounded-lg bg-white/[0.06] px-3 text-xs font-medium text-[#D6CFC2] hover:bg-white/[0.10] cursor-pointer"
                     >
                       <X className="h-3.5 w-3.5" />
                       Vazgeç
@@ -152,7 +152,7 @@ export function TodaySessionPanel({
                     <button
                       type="button"
                       onClick={() => commitEdit(entry.id)}
-                      className="flex min-h-[36px] items-center gap-1 rounded-lg bg-[#B4F430] px-3 text-xs font-bold text-[#0A0A0B] hover:bg-[#C8FA55] cursor-pointer"
+                      className="flex min-h-[36px] items-center gap-1 rounded-lg bg-[#C8AE7E] px-3 text-xs font-bold text-[#0B0A09] hover:bg-[#D8C299] cursor-pointer"
                     >
                       <Check className="h-3.5 w-3.5" />
                       Güncelle
@@ -168,21 +168,21 @@ export function TodaySessionPanel({
                 className="flex items-start justify-between gap-3 py-3.5"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#F4F4F5]">
+                  <p className="truncate text-sm font-semibold text-[#F3EFE6]">
                     {entry.exerciseName}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#A1A1AA] tabular-nums">
+                  <p className="mt-0.5 text-xs text-[#B2A898] tabular-nums">
                     {entry.category}
                     <span aria-hidden="true" className="mx-1.5 text-white/20">
                       ·
                     </span>
-                    <span className="text-[#E4E4E7] font-medium">
+                    <span className="text-[#E8E2D5] font-medium">
                       {entry.sets}×{entry.reps}
                     </span>
                     <span aria-hidden="true" className="mx-1.5 text-white/20">
                       ·
                     </span>
-                    <span className="text-[#B4F430] font-semibold">
+                    <span className="text-[#C8AE7E] font-semibold">
                       {formatNumber(entry.weightKg)} kg
                     </span>
                     {vol > 0 && (
@@ -194,7 +194,7 @@ export function TodaySessionPanel({
                       </>
                     )}
                   </p>
-                  <p className="mt-0.5 text-[11px] text-[#71717A] tabular-nums">
+                  <p className="mt-0.5 text-[11px] text-[#857C6E] tabular-nums">
                     {formatTimeShort(entry.createdAt)}
                   </p>
                 </div>
@@ -204,7 +204,7 @@ export function TodaySessionPanel({
                     type="button"
                     onClick={() => startEdit(entry)}
                     aria-label={`${entry.exerciseName} kaydını düzenle`}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-[#71717A] transition-colors hover:bg-white/[0.06] hover:text-[#F4F4F5] cursor-pointer"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-[#857C6E] transition-colors hover:bg-white/[0.06] hover:text-[#F3EFE6] cursor-pointer"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
@@ -212,7 +212,7 @@ export function TodaySessionPanel({
                     type="button"
                     onClick={() => onDeleteEntry(entry.id)}
                     aria-label={`${entry.exerciseName} kaydını sil`}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-[#71717A] transition-colors hover:bg-[#F87171]/15 hover:text-[#F87171] cursor-pointer"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg text-[#857C6E] transition-colors hover:bg-[#F87171]/15 hover:text-[#F87171] cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

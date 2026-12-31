@@ -112,21 +112,21 @@ export function WorkoutLogger({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-white/[0.08] bg-[#121215] p-5 sm:p-6"
+      className="rounded-2xl border border-white/[0.08] bg-[#141210] p-5 sm:p-6"
     >
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-wide text-[#F4F4F5]">
+          <h2 className="font-display text-2xl font-bold tracking-wide text-[#F3EFE6]">
             Hareket Kaydet
           </h2>
-          <p className="mt-0.5 text-xs text-[#A1A1AA]">
+          <p className="mt-0.5 text-xs text-[#B2A898]">
             Kategori seçin, değerleri girip telefon hafızasına kaydedin.
           </p>
         </div>
         <button
           type="button"
           onClick={() => onOpenAddExercise(selectedCategory)}
-          className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.04] px-3 text-xs font-semibold text-[#B4F430] transition-colors hover:bg-[#B4F430]/10 whitespace-nowrap shrink-0 cursor-pointer"
+          className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.04] px-3 text-xs font-semibold text-[#C8AE7E] transition-colors hover:bg-[#C8AE7E]/10 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <PlusCircle className="h-4 w-4" />
           <span>Yeni Hareket</span>
@@ -135,7 +135,7 @@ export function WorkoutLogger({
 
       {/* Category segmented filter bar */}
       <div className="mt-5">
-        <span className="block text-xs font-medium text-[#A1A1AA] mb-2">
+        <span className="block text-xs font-medium text-[#B2A898] mb-2">
           Kas Grubu
         </span>
         <div
@@ -154,8 +154,8 @@ export function WorkoutLogger({
                 onClick={() => onSelectCategory(category)}
                 className={`min-h-[44px] flex-1 rounded-xl px-3.5 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? 'bg-[#B4F430] text-[#0A0A0B]'
-                    : 'bg-[#1A1A1F] text-[#A1A1AA] hover:bg-[#23232A] hover:text-[#F4F4F5]'
+                    ? 'bg-[#C8AE7E] text-[#0B0A09]'
+                    : 'bg-[#1C1916] text-[#B2A898] hover:bg-[#23232A] hover:text-[#F3EFE6]'
                 }`}
               >
                 {category}
@@ -168,14 +168,14 @@ export function WorkoutLogger({
       {/* Exercise selection */}
       <div className="mt-5">
         <div className="flex items-center justify-between gap-2 mb-2">
-          <label htmlFor="exercise-select" className="text-xs font-medium text-[#A1A1AA]">
+          <label htmlFor="exercise-select" className="text-xs font-medium text-[#B2A898]">
             Hareket ({categoryExercises.length})
           </label>
           {exerciseStats && (
-            <div className="text-xs text-[#A1A1AA] tabular-nums">
-              Son: <span className="text-[#F4F4F5] font-medium">{exerciseStats.last.sets}×{exerciseStats.last.reps}</span>
+            <div className="text-xs text-[#B2A898] tabular-nums">
+              Son: <span className="text-[#F3EFE6] font-medium">{exerciseStats.last.sets}×{exerciseStats.last.reps}</span>
               <span aria-hidden="true" className="mx-1.5 text-white/20">·</span>
-              <span className="text-[#B4F430] font-medium">{formatNumber(exerciseStats.last.weightKg)} kg</span>
+              <span className="text-[#C8AE7E] font-medium">{formatNumber(exerciseStats.last.weightKg)} kg</span>
               {exerciseStats.maxWeight > 0 && (
                 <>
                   <span aria-hidden="true" className="mx-1.5 text-white/20">·</span>
@@ -190,10 +190,10 @@ export function WorkoutLogger({
           id="exercise-select"
           value={selectedExercise?.id ?? ''}
           onChange={(e) => onSelectExercise(e.target.value)}
-          className="h-12 w-full rounded-xl border border-white/[0.10] bg-[#1A1A1F] px-3.5 text-sm font-semibold text-[#F4F4F5] transition-colors hover:border-white/[0.20] focus:border-[#B4F430] focus:outline-none cursor-pointer"
+          className="h-12 w-full rounded-xl border border-white/[0.10] bg-[#1C1916] px-3.5 text-sm font-semibold text-[#F3EFE6] transition-colors hover:border-white/[0.20] focus:border-[#C8AE7E] focus:outline-none cursor-pointer"
         >
           {categoryExercises.map((ex) => (
-            <option key={ex.id} value={ex.id} className="bg-[#121215] text-[#F4F4F5]">
+            <option key={ex.id} value={ex.id} className="bg-[#141210] text-[#F3EFE6]">
               {ex.name}
               {ex.isCustom ? ' (Özel)' : ''}
             </option>
@@ -211,8 +211,8 @@ export function WorkoutLogger({
                 onClick={() => onSelectExercise(ex.id)}
                 className={`min-h-[36px] rounded-lg px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? 'bg-[#B4F430]/15 text-[#B4F430] border border-[#B4F430]/40'
-                    : 'bg-white/[0.03] text-[#A1A1AA] border border-white/[0.06] hover:text-[#F4F4F5] hover:bg-white/[0.07]'
+                    ? 'bg-[#C8AE7E]/15 text-[#C8AE7E] border border-[#C8AE7E]/40'
+                    : 'bg-white/[0.03] text-[#B2A898] border border-white/[0.06] hover:text-[#F3EFE6] hover:bg-white/[0.07]'
                 }`}
               >
                 {ex.name}
@@ -225,19 +225,19 @@ export function WorkoutLogger({
       {/* Numeric Steppers: Set, Tekrar, Ağırlık (kg) */}
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {/* Sets */}
-        <div className="rounded-xl bg-[#1A1A1F] p-3.5 border border-white/[0.06]">
+        <div className="rounded-xl bg-[#1C1916] p-3.5 border border-white/[0.06]">
           <div className="flex items-center justify-between mb-2">
-            <label htmlFor="input-sets" className="text-xs font-medium text-[#A1A1AA]">
+            <label htmlFor="input-sets" className="text-xs font-medium text-[#B2A898]">
               Set Sayısı
             </label>
-            <span className="text-[11px] text-[#71717A]">adet</span>
+            <span className="text-[11px] text-[#857C6E]">adet</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setSets((v) => Math.max(1, v - 1))}
               aria-label="Set azalt"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F4F4F5] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F3EFE6] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -249,13 +249,13 @@ export function WorkoutLogger({
               max={50}
               value={sets}
               onChange={(e) => setSets(Math.max(1, parseInt(e.target.value, 10) || 1))}
-              className="h-11 w-full min-w-0 bg-transparent text-center font-mono text-2xl font-bold text-[#F4F4F5] tabular-nums focus:outline-none"
+              className="h-11 w-full min-w-0 bg-transparent text-center font-mono text-2xl font-bold text-[#F3EFE6] tabular-nums focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setSets((v) => Math.min(50, v + 1))}
               aria-label="Set artır"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F4F4F5] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F3EFE6] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -263,19 +263,19 @@ export function WorkoutLogger({
         </div>
 
         {/* Reps */}
-        <div className="rounded-xl bg-[#1A1A1F] p-3.5 border border-white/[0.06]">
+        <div className="rounded-xl bg-[#1C1916] p-3.5 border border-white/[0.06]">
           <div className="flex items-center justify-between mb-2">
-            <label htmlFor="input-reps" className="text-xs font-medium text-[#A1A1AA]">
+            <label htmlFor="input-reps" className="text-xs font-medium text-[#B2A898]">
               Tekrar
             </label>
-            <span className="text-[11px] text-[#71717A]">tekrar / set</span>
+            <span className="text-[11px] text-[#857C6E]">tekrar / set</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setReps((v) => Math.max(1, v - 1))}
               aria-label="Tekrar azalt"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F4F4F5] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F3EFE6] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -287,13 +287,13 @@ export function WorkoutLogger({
               max={200}
               value={reps}
               onChange={(e) => setReps(Math.max(1, parseInt(e.target.value, 10) || 1))}
-              className="h-11 w-full min-w-0 bg-transparent text-center font-mono text-2xl font-bold text-[#F4F4F5] tabular-nums focus:outline-none"
+              className="h-11 w-full min-w-0 bg-transparent text-center font-mono text-2xl font-bold text-[#F3EFE6] tabular-nums focus:outline-none"
             />
             <button
               type="button"
               onClick={() => setReps((v) => Math.min(200, v + 1))}
               aria-label="Tekrar artır"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F4F4F5] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F3EFE6] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -301,9 +301,9 @@ export function WorkoutLogger({
         </div>
 
         {/* Weight (kg) */}
-        <div className="rounded-xl bg-[#1A1A1F] p-3.5 border border-white/[0.06]">
+        <div className="rounded-xl bg-[#1C1916] p-3.5 border border-white/[0.06]">
           <div className="flex items-center justify-between mb-2">
-            <label htmlFor="input-weight" className="text-xs font-medium text-[#A1A1AA]">
+            <label htmlFor="input-weight" className="text-xs font-medium text-[#B2A898]">
               Ağırlık (kg)
             </label>
             <div className="flex items-center gap-1" role="group" aria-label="Artış miktarı">
@@ -314,8 +314,8 @@ export function WorkoutLogger({
                   onClick={() => setWeightStep(step)}
                   className={`rounded px-1.5 py-0.5 text-[10px] font-mono tabular-nums transition-colors cursor-pointer ${
                     weightStep === step
-                      ? 'bg-[#B4F430]/20 text-[#B4F430]'
-                      : 'text-[#71717A] hover:text-[#D4D4D8]'
+                      ? 'bg-[#C8AE7E]/20 text-[#C8AE7E]'
+                      : 'text-[#857C6E] hover:text-[#D6CFC2]'
                   }`}
                 >
                   ±{formatNumber(step)}
@@ -328,7 +328,7 @@ export function WorkoutLogger({
               type="button"
               onClick={() => adjustWeight(-weightStep)}
               aria-label="Ağırlık azalt"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F4F4F5] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F3EFE6] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
             >
               <Minus className="h-4 w-4" />
             </button>
@@ -344,13 +344,13 @@ export function WorkoutLogger({
                 setWeightInput(e.target.value);
                 setError('');
               }}
-              className="h-11 w-full min-w-0 bg-transparent text-center font-mono text-2xl font-bold text-[#F4F4F5] tabular-nums focus:outline-none"
+              className="h-11 w-full min-w-0 bg-transparent text-center font-mono text-2xl font-bold text-[#F3EFE6] tabular-nums focus:outline-none"
             />
             <button
               type="button"
               onClick={() => adjustWeight(weightStep)}
               aria-label="Ağırlık artır"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F4F4F5] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#24242B] text-[#F3EFE6] transition-colors hover:bg-[#2F2F38] active:scale-[0.95] cursor-pointer"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -366,21 +366,21 @@ export function WorkoutLogger({
 
       {/* Volume preview & Primary Save Action */}
       <div className="mt-6 flex flex-col gap-3 border-t border-white/[0.06] pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="text-sm text-[#A1A1AA] tabular-nums">
+        <div className="text-sm text-[#B2A898] tabular-nums">
           <span>
             {sets} set · {reps} tekrar · {formatNumber(validWeight)} kg
           </span>
           <span aria-hidden="true" className="mx-2 text-white/20">
             ·
           </span>
-          <span className="font-semibold text-[#F4F4F5]">
+          <span className="font-semibold text-[#F3EFE6]">
             {validWeight > 0 ? `${formatNumber(previewVolume)} kg hacim` : 'Vücut ağırlığı'}
           </span>
         </div>
 
         <button
           type="submit"
-          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#B4F430] px-6 text-sm font-bold text-[#0A0A0B] transition-colors hover:bg-[#C8FA55] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer sm:w-auto"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#C8AE7E] px-6 text-sm font-bold text-[#0B0A09] transition-colors hover:bg-[#D8C299] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer sm:w-auto"
         >
           <Check className="h-4 w-4 stroke-[2.75]" />
           <span>Antrenmanı Kaydet</span>

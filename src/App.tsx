@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Dumbbell,
   History,
+  Home,
   ListChecks,
   Pause,
   Play,
@@ -13,6 +14,7 @@ import {
   type Category,
   type Exercise,
   type TimerPreferences,
+  type UserProfile,
   type WorkoutEntry,
 } from './types';
 import { DEFAULT_EXERCISES } from './data/defaultExercises';
@@ -21,12 +23,15 @@ import {
   getLocalDateKey,
   loadCustomExercises,
   loadTimerPrefs,
+  loadUserProfile,
   loadWorkoutEntries,
   saveCustomExercises,
   saveTimerPrefs,
+  saveUserProfile,
   saveWorkoutEntries,
 } from './utils/storage';
 import { playTimerFinishedChime, primeAudio } from './utils/sound';
+import { HomeView } from './components/HomeView';
 import { RestTimerBanner } from './components/RestTimerBanner';
 import { WorkoutLogger } from './components/WorkoutLogger';
 import { TodaySessionPanel } from './components/TodaySessionPanel';
@@ -34,6 +39,7 @@ import { HistoryView } from './components/HistoryView';
 import { ExercisesView } from './components/ExercisesView';
 import { AddExerciseModal } from './components/AddExerciseModal';
 import { ConfirmModal } from './components/ConfirmModal';
+import { UsageGuideModal } from './components/UsageGuideModal';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { OfflineIndicator } from './components/OfflineIndicator';
 
@@ -51,13 +57,16 @@ function createId(prefix: string): string {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('workout');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
   const [entries, setEntries] = useState<WorkoutEntry[]>(() => loadWorkoutEntries());
   const [customExercises, setCustomExercises] = useState<Exercise[]>(() =>
     loadCustomExercises()
   );
   const [timerPrefs, setTimerPrefs] = useState<TimerPreferences>(() =>
     loadTimerPrefs()
+  );
+  const [userProfile, setUserProfile] = useState<UserProfile>(() =>
+    loadUserProfile()
   );
 
   // Exercise selection state
@@ -69,6 +78,7 @@ export default function App() {
   // Modals & toast
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [addModalCategory, setAddModalCategory] = useState<Category>('Göğüs');
+  const [guideModalOpen, setGuideModalOpen] = useState(false);
   const [pendingConfirm, setPendingConfirm] = useState<PendingConfirm>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimeoutRef = useRef<number | null>(null);
@@ -113,6 +123,36 @@ export default function App() {
   useEffect(() => {
     saveTimerPrefs(timerPrefs);
   }, [timerPrefs]);
+
+  useEffect(() => {
+    saveUserProfile(userProfile);
+  }, [userProfile]);
+
+  const handleUpdateProfile = useCallback(
+    (next: UserProfile, toastMessage?: string) => {
+      setUserProfile(next);
+      if (toastMessage) {
+        showToast(toastMessage);
+      }
+    },
+    [showToast]
+  );
+
+  const handleStartWorkoutFromHome = useCallback(
+    (category?: Category) => {
+      if (category) {
+        setSelectedCategory(category);
+        const all = [...DEFAULT_EXERCISES, ...customExercises];
+        const first = all.find((e) => e.category === category);
+        if (first) {
+          setSelectedExerciseId(first.id);
+        }
+      }
+      setActiveTab('workout');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [customExercises]
+  );
 
   // All available exercises (built-in + user custom)
   const allExercises = useMemo(
@@ -362,21 +402,22 @@ export default function App() {
   }, [pendingConfirm]);
 
   const navItems: { id: ActiveTab; label: string; icon: typeof Dumbbell }[] = [
+    { id: 'home', label: 'Anasayfa', icon: Home },
     { id: 'workout', label: 'Antrenman', icon: Dumbbell },
     { id: 'exercises', label: 'Hareketler', icon: ListChecks },
     { id: 'history', label: 'Geçmişim', icon: History },
   ];
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-[#F4F4F5] flex flex-col">
-      {/* Top Bar: 3-zone contract on desktop, compact 56px sticky bar with rest timer on mobile */}
-      <header className="sticky top-0 z-30 h-14 border-b border-white/[0.07] bg-[#0A0A0B]/92 backdrop-blur-md">
+    <div className="min-h-screen text-[#F3EFE6] flex flex-col">
+      {/* Top Bar: Refined 3-zone luxury bar */}
+      <header className="sticky top-0 z-30 h-14 border-b border-white/[0.07] bg-[#0B0A09]/85 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
           {/* Zone 1: Single-element brand wordmark */}
           <button
             type="button"
-            onClick={() => setActiveTab('workout')}
-            className="font-display text-2xl font-bold tracking-wider text-[#F4F4F5] whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={() => setActiveTab('home')}
+            className="font-display text-2xl font-bold tracking-[0.08em] text-[#F3EFE6] whitespace-nowrap shrink-0 cursor-pointer"
           >
             A+1
           </button>
@@ -394,19 +435,19 @@ export default function App() {
                   type="button"
                   onClick={() => setActiveTab(item.id)}
                   className={`relative py-1 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    active ? 'text-[#F4F4F5]' : 'text-[#A1A1AA] hover:text-[#F4F4F5]'
+                    active ? 'text-[#F3EFE6]' : 'text-[#B2A898] hover:text-[#F3EFE6]'
                   }`}
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute -bottom-[17px] left-0 right-0 h-[2px] bg-[#B4F430]" />
+                    <span className="absolute -bottom-[17px] left-0 right-0 h-[2px] bg-[#E6D5B8]" />
                   )}
                 </button>
               );
             })}
           </nav>
 
-          {/* Zone 3: Optional PWA install trigger + compact live rest timer action */}
+          {/* Zone 3: Optional install trigger + compact live rest timer + optional profile avatar on desktop */}
           <div className="flex items-center gap-2 shrink-0">
             <PWAInstallButton />
             <button
@@ -415,10 +456,10 @@ export default function App() {
               aria-label={isTimerRunning ? 'Dinlenme sayacını duraklat' : 'Dinlenme sayacını başlat'}
               className={`flex min-h-[38px] items-center gap-2 rounded-xl px-3 text-xs font-bold tabular-nums transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 isTimerRunning
-                  ? 'bg-[#B4F430] text-[#0A0A0B]'
+                  ? 'bg-[#C8AE7E] text-[#0B0A09]'
                   : isTimerFinished
-                    ? 'border border-[#B4F430] bg-[#B4F430]/15 text-[#B4F430]'
-                    : 'border border-white/[0.12] bg-[#121215] text-[#F4F4F5] hover:border-white/[0.25]'
+                    ? 'border border-[#C8AE7E] bg-[#C8AE7E]/15 text-[#C8AE7E]'
+                    : 'border border-white/[0.12] bg-[#141210] text-[#F3EFE6] hover:border-white/[0.25]'
               }`}
             >
               {isTimerRunning ? (
@@ -426,18 +467,46 @@ export default function App() {
               ) : isTimerFinished ? (
                 <Timer className="h-3.5 w-3.5" />
               ) : (
-                <Play className="h-3.5 w-3.5 fill-current text-[#B4F430]" />
+                <Play className="h-3.5 w-3.5 fill-current text-[#C8AE7E]" />
               )}
               <span className="font-mono text-sm tracking-tight">
                 {formatTimerClock(secondsLeft)}
               </span>
             </button>
+
+            {userProfile.photoDataUrl && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('home')}
+                aria-label="Profil ve anasayfa"
+                className="hidden h-9 w-9 overflow-hidden rounded-full border border-[#E6D5B8]/40 transition-transform hover:scale-105 cursor-pointer sm:block shrink-0"
+              >
+                <img
+                  src={userProfile.photoDataUrl}
+                  alt={userProfile.name || 'Profil'}
+                  className="h-full w-full object-cover"
+                />
+              </button>
+            )}
           </div>
         </div>
       </header>
 
       {/* Main Content Workspace */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-5 sm:px-6 md:pb-12 sm:pt-7">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-5 sm:px-6 md:pb-12 sm:pt-8">
+        {activeTab === 'home' && (
+          <HomeView
+            profile={userProfile}
+            entries={entries}
+            todayEntries={todayEntries}
+            onUpdateProfile={handleUpdateProfile}
+            onStartWorkout={handleStartWorkoutFromHome}
+            onGoToHistory={() => setActiveTab('history')}
+            onGoToExercises={() => setActiveTab('exercises')}
+            onOpenGuide={() => setGuideModalOpen(true)}
+          />
+        )}
+
         {activeTab === 'workout' && (
           <div className="space-y-6">
             <RestTimerBanner
@@ -507,18 +576,30 @@ export default function App() {
 
       {/* Subtle Desktop Footer */}
       <footer className="hidden border-t border-white/[0.06] py-5 md:block">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 text-xs text-[#71717A]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 text-xs text-[#857C6E]">
           <span>A+1 · Antrenman Takip</span>
-          <span>Tüm veriler yalnızca bu cihazda saklanır.</span>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setGuideModalOpen(true)}
+              className="font-semibold text-[#C8AE7E] transition-colors hover:text-[#D8C299] cursor-pointer"
+            >
+              Kullanım Rehberi
+            </button>
+            <span aria-hidden="true" className="text-white/15">
+              ·
+            </span>
+            <span>Tüm veriler yalnızca bu cihazda saklanır.</span>
+          </div>
         </div>
       </footer>
 
       {/* Mobile Fixed Bottom Tab Bar (60px + safe-area) */}
       <nav
         aria-label="Mobil sekme çubuğu"
-        className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/[0.08] bg-[#0A0A0B]/95 backdrop-blur-md pb-safe md:hidden"
+        className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/[0.08] bg-[#0B0A09]/94 backdrop-blur-md pb-safe md:hidden"
       >
-        <div className="grid h-[60px] grid-cols-3 items-center">
+        <div className="grid h-[60px] grid-cols-4 items-center">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -528,7 +609,7 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveTab(item.id)}
                 className={`flex h-full flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-                  active ? 'text-[#B4F430]' : 'text-[#A1A1AA]'
+                  active ? 'text-[#C8AE7E]' : 'text-[#B2A898]'
                 }`}
               >
                 <Icon className="h-[22px] w-[22px]" strokeWidth={active ? 2.4 : 1.9} />
@@ -549,9 +630,9 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-[76px] left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-xl border border-[#B4F430]/40 bg-[#141612] px-4 py-2.5 text-xs font-semibold text-[#F4F4F5] shadow-lg md:bottom-6"
+          className="fixed bottom-[76px] left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-xl border border-[#C8AE7E]/40 bg-[#16201B] px-4 py-2.5 text-xs font-semibold text-[#F3EFE6] shadow-lg md:bottom-6"
         >
-          <Check className="h-3.5 w-3.5 shrink-0 text-[#B4F430]" />
+          <Check className="h-3.5 w-3.5 shrink-0 text-[#C8AE7E]" />
           <span className="truncate">{toast}</span>
         </div>
       )}
@@ -573,6 +654,16 @@ export default function App() {
         confirmLabel={confirmDialogProps?.confirmLabel ?? 'Onayla'}
         onConfirm={handleExecuteConfirm}
         onCancel={() => setPendingConfirm(null)}
+      />
+
+      {/* Interactive Usage Guide Modal */}
+      <UsageGuideModal
+        isOpen={guideModalOpen}
+        onClose={() => setGuideModalOpen(false)}
+        onNavigateTab={(tab) => {
+          setActiveTab(tab);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
     </div>
   );

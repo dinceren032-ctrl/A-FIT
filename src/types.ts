@@ -2,7 +2,13 @@ export type Category = 'Göğüs' | 'Sırt' | 'Bacak' | 'Omuz' | 'Kol';
 
 export const CATEGORIES: Category[] = ['Göğüs', 'Sırt', 'Bacak', 'Omuz', 'Kol'];
 
-export type ActiveTab = 'workout' | 'exercises' | 'history';
+export type ActiveTab = 'home' | 'workout' | 'exercises' | 'history';
+
+export interface UserProfile {
+  name: string;
+  goal: string;
+  photoDataUrl: string | null;
+}
 
 export interface Exercise {
   id: string;

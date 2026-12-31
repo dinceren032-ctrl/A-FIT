@@ -1,10 +1,17 @@
-import type { Exercise, TimerPreferences, WorkoutEntry } from '../types';
+import type { Exercise, TimerPreferences, UserProfile, WorkoutEntry } from '../types';
 
 const STORAGE_KEYS = {
   entries: 'demir_workout_entries_v1',
   customExercises: 'demir_custom_exercises_v1',
   timerPrefs: 'demir_timer_prefs_v1',
+  profile: 'a1_user_profile_v1',
 } as const;
+
+export const DEFAULT_USER_PROFILE: UserProfile = {
+  name: '',
+  goal: '',
+  photoDataUrl: null,
+};
 
 export const DEFAULT_TIMER_PREFS: TimerPreferences = {
   defaultSeconds: 60,
@@ -85,6 +92,65 @@ export function loadTimerPrefs(): TimerPreferences {
 
 export function saveTimerPrefs(prefs: TimerPreferences): boolean {
   return safeWrite(STORAGE_KEYS.timerPrefs, prefs);
+}
+
+export function loadUserProfile(): UserProfile {
+  const saved = safeRead<Partial<UserProfile>>(STORAGE_KEYS.profile, {});
+  return {
+    name: typeof saved.name === 'string' ? saved.name.slice(0, 48) : '',
+    goal: typeof saved.goal === 'string' ? saved.goal.slice(0, 80) : '',
+    photoDataUrl:
+      typeof saved.photoDataUrl === 'string' && saved.photoDataUrl.startsWith('data:image/')
+        ? saved.photoDataUrl
+        : null,
+  };
+}
+
+export function saveUserProfile(profile: UserProfile): boolean {
+  return safeWrite(STORAGE_KEYS.profile, profile);
+}
+
+/**
+ * Center-crops and compresses a user-selected image file into a compact
+ * square JPEG data URL so it persists cleanly in localStorage offline.
+ */
+export function compressProfileImage(file: File, size = 360): Promise<string> {
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) {
+      reject(new Error('Lütfen geçerli bir görsel dosyası seç.'));
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Görsel okunamadı.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Görsel işlenemedi.'));
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Tarayıcı görsel işlemeyi desteklemiyor.'));
+          return;
+        }
+
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+
+        ctx.fillStyle = '#0B0A09';
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+        resolve(dataUrl);
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
 }
 
 export function getLocalDateKey(date: Date = new Date()): string {
