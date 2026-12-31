@@ -1,0 +1,8 @@
+{
+  "name": "A+1",
+  "description": "Siyah ve neon yeşil tonlarında modern Türkçe spor antrenman, set/tekrar/ağırlık ve dinlenme sayacı takip uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
